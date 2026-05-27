@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>JavaScript</h1>
+    <script>
+        window.addEventListener("resize",function()
+    {
+        console.log("window resize Successfully");
+    })
+    let emp=[102,205,107];
+    document.write(emp+"<br>");
+    
+    emp.map((r)=>
+{
+    document.write(r+"<br>");
+})
+class Person
+{
+    constructor(name,age)
+    {
+
+        x=name;
+        y=age;
+        document.write(x+"   "+y);
+    }
+}
+Person obj=new Person("Arun",20);
+a=[1,2,3,4,5]
+arr=[...a,5]
+    </script>
+</body>
+</html>

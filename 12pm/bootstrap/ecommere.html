@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-Commerce Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+header h1 {
+    color: #00d9ff;
+}
+
+.cart {
+    cursor: pointer;
+}
+
+/* ===== PRODUCTS ===== */
+.container {
+    padding: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+}
+
+.product img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+button {
+    background: #00d9ff;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #0099cc;
+}
+
+/* ===== CART ===== */
+.cart-box {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 300px;
+    height: 100%;
+    background: #fff;
+    border-left: 2px solid #ddd;
+    padding: 15px;
+    transform: translateX(100%);
+    transition: 0.3s;
+    overflow-y: auto;
+}
+
+.cart-box.active {
+    transform: translateX(0);
+}
+
+.cart-item {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Store</h1>
+    <div class="cart" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</div>
+</header>
+
+<div class="container">
+    <div class="products" id="product-list"></div>
+</div>
+
+<!-- CART -->
+<div class="cart-box" id="cart">
+    <h2>Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+</div>
+
+<script>
+const products = [
+    {id:1, name:"Shoes", price:1200, img:"https://picsum.photos/200?1"},
+    {id:2, name:"Watch", price:2500, img:"https://picsum.photos/200?2"},
+    {id:3, name:"Headphones", price:1800, img:"https://picsum.photos/200?3"},
+    {id:4, name:"Bag", price:900, img:"https://picsum.photos/200?4"},
+];
+
+let cart = [];
+
+/* DISPLAY PRODUCTS */
+const productList = document.getElementById("product-list");
+
+products.forEach(p => {
+    productList.innerHTML += `
+        <div class="product">
+            <img src="${p.img}">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+    `;
+});
+
+/* ADD TO CART */
+function addToCart(id) {
+    const item = products.find(p => p.id === id);
+    cart.push(item);
+    updateCart();
+}
+
+/* UPDATE CART */
+function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <p>${item.name} - ₹${item.price}</p>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("count").innerText = cart.length;
+}
+
+/* REMOVE ITEM */
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+/* TOGGLE CART */
+function toggleCart() {
+    document.getElementById("cart").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

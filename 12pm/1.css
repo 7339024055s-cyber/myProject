@@ -1,0 +1,37 @@
+#box
+{
+    width: 200px;
+    height:200px;
+    background-color:red;
+    position: relative;
+    animation-name: move;
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    border-radius: 50%;
+    box-shadow: 4px 4px 10px blue;
+}
+@keyframes move
+{
+    0%{left:0px;top:0px;}
+    25%{left:300px;top:0px;background-color: turquoise;}
+    50%{left:300px;top:300px;background-color: purple;transform: rotate(360deg);}
+    75%{left:0px;top:300px;background-color: chocolate;}
+    100%{left:0px;top:0px;}
+}
+body
+{
+    background-image: linear-gradient(45deg,cyan,coral);
+    background-size: 100% 600%;
+    position: relative;
+    animation-name: colors;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+
+}
+@keyframes colors
+{
+    0%{background-image: linear-gradient(45deg,cyan,coral);}
+    50%{background-image: linear-gradient(45deg,black,lightblue);}
+    100%{background-image: linear-gradient(45deg,purple,orange);}
+}

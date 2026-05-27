@@ -1,0 +1,16 @@
+body
+{
+    background:linear-gradient(45deg,cyan,coral);
+    background-size: 800 800;
+}
+#flex
+{
+    display: flex;
+    justify-content: space-between;
+    margin:30px;
+    overflow-x: hidden;
+}
+#flex div
+{
+    
+}

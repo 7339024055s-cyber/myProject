@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #content h1
+    {
+        font-size: 27px;
+    }
+    #slider
+    {
+        display: inline-block;
+        overflow: hidden;
+        height:1.1em;
+        vertical-align: bottom;
+    }
+    #slider span
+    {
+        display: block;
+        animation: slide 3s infinite;
+    }
+    @keyframes slide
+    {
+        0%{transform: translateY(0);}
+        45%{transform: translateY(0);}
+        50%{transform: translateY(-30px);color: violet;}
+        70%{transform: translateY(-30px);}
+        95%{transform: translateY(-30px);}
+        100%{transform: translateY(0);}
+    }
+</style>
+<body.300>
+    <div id="content">
+        <h1>I am
+        <span id="slider">
+            <span>Developer</span>
+            <span>Ethical Hacker</span>
+        </span>
+        </h1>
+    </div>
+</body>
+</html>
